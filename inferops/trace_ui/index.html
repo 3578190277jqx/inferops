@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace ID 诊断 · InferOps</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./trace.css">
+  <script src="./trace.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>InferOps</span>
+    <span class="workspace">实验室 AI 助手 <span aria-hidden="true">/</span> 请求诊断</span>
+  </header>
+  <div class="shell">
+    <aside class="samples" aria-labelledby="sample-title">
+      <h2 id="sample-title">Spring Boot 联调样例</h2>
+      <p>本机 HTTP 请求，模拟模型上游。</p>
+      <div class="sample-list">
+        <button type="button" data-sample="upstream" aria-pressed="false"><span>上游限流</span><small>HTTP 429</small></button>
+        <button type="button" data-sample="gateway" aria-pressed="false"><span>入口限流</span><small>HTTP 429</small></button>
+        <button type="button" data-sample="timeout" aria-pressed="false"><span>上游超时</span><small>无响应码</small></button>
+        <button type="button" data-sample="normal" aria-pressed="false"><span>正常响应</span><small>HTTP 200</small></button>
+      </div>
+    </aside>
+    <main class="sheet">
+      <header class="page-title">
+        <h1>Trace ID 诊断</h1>
+        <p>用同一次请求的日志确认 HTTP 429 出现在入口还是模型上游。</p>
+      </header>
+      <div class="workbench">
+        <section class="pane" aria-labelledby="input-title">
+          <h2 id="input-title">请求证据</h2>
+          <form id="trace-form">
+            <fieldset id="request-fields">
+              <label for="trace-id">Trace ID</label>
+              <input id="trace-id" type="text" placeholder="粘贴响应头 X-Trace-Id" maxlength="120" autocomplete="off" spellcheck="false" required>
+              <div class="time-range" aria-describedby="time-help">
+                <div>
+                  <label for="start">开始时间</label>
+                  <input id="start" type="text" placeholder="2026-12-01T09:49:00Z" aria-describedby="time-help" autocomplete="off" spellcheck="false" required>
+                </div>
+                <div>
+                  <label for="end">结束时间</label>
+                  <input id="end" type="text" placeholder="2026-12-01T09:50:00Z" aria-describedby="time-help" autocomplete="off" spellcheck="false" required>
+                </div>
+              </div>
+              <p id="time-help" class="hint">带时区，时间跨度最长 1 小时。</p>
+              <div class="log-label">
+                <label for="logs">Spring Boot 助手日志</label>
+                <button id="choose-file" class="utility" type="button">导入日志</button>
+                <input id="log-file" type="file" accept=".log,.txt,.jsonl,text/plain" hidden>
+              </div>
+              <textarea id="logs" rows="9" aria-describedby="log-help" placeholder="粘贴含 INFEROPS_AI_EVENT 的日志，每条事件保留原始换行。" spellcheck="false" required></textarea>
+              <p id="log-help" class="hint">保留原始换行，诊断结果会标出匹配行。</p>
+              <button type="submit" id="diagnose" class="primary">开始诊断</button>
+            </fieldset>
+          </form>
+          <p id="feedback" class="feedback" role="status"></p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </section>
+        <section class="pane result-pane" aria-labelledby="result-title">
+          <h2 id="result-title" tabindex="-1">诊断结果</h2>
+          <p id="empty" class="empty">选一个联调样例，或填入请求信息后开始诊断。</p>
+          <div id="result" hidden>
+            <div id="verdict" class="verdict">
+              <p id="finding-status" class="finding-status"></p>
+              <h3 id="finding-title"></h3>
+              <p id="next-action"></p>
+            </div>
+            <div class="result-section">
+              <h3>命中的日志行</h3>
+              <ol id="events" class="events"></ol>
+              <p id="no-events" class="hint" hidden>这个时间窗内没有可用于定位 429 的日志行。</p>
+            </div>
+            <div class="result-section">
+              <h3>手册建议</h3>
+              <p id="answer"></p>
+              <ul id="citations" class="citations" aria-label="手册引用"></ul>
+            </div>
+            <p class="session">证据会话 <code id="session-id"></code></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

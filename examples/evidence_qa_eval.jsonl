@@ -1,0 +1,9 @@
+{"query":"入口排队很久，模型才开始输出，应该先对比哪些耗时？","status":"answered","documents":["queue-delay"]}
+{"query":"同一个请求的端到端 TTFT 变高，怎么判断等待主要发生在入口？","status":"answered","documents":["queue-delay"]}
+{"query":"请求已经转发到模型供应商，供应商响应 HTTP 429。要核对哪些限额？","status":"answered","documents":["upstream-429"],"evidence_text":"检查账户额度、单位时间的请求数和并发请求数。"}
+{"query":"请求未转发，网关记录入口限流规则命中并返回 HTTP 429。要核对哪些限额？","status":"answered","documents":["gateway-429"],"evidence_text":"用相同的统计窗口对比实际请求速率与配置的 QPS 或 RPM，并核对并发数和业务配额。"}
+{"query":"上游返回 Retry-After 后，客户端怎么安排重试？","status":"answered","documents":["upstream-429"],"evidence_text":"如果响应带有 Retry-After，对允许重试的请求按提示等待，并限制重试次数。"}
+{"query":"模型服务返回 HTTP 429，要核对哪些限制？","status":"needs_clarification","documents":[]}
+{"query":"模型启动时出现 GPU 显存不足，怎样判断是否加载了多个模型？","status":"insufficient_evidence","documents":[]}
+{"query":"数据库备份恢复失败后，怎么检查 WAL 日志？","status":"insufficient_evidence","documents":[]}
+{"query":"网关返回 HTTP 429，管理控制台里应该点击哪些菜单才能看到当前令牌余额？","status":"insufficient_evidence","documents":[]}

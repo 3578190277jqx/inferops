@@ -1,0 +1,11 @@
+{"timestamp":"2026-11-28T09:00:03Z","request_id":"gateway-001","event":"gateway_rate_limited","status":429}
+{"timestamp":"2026-11-28T09:00:04Z","request_id":"gateway-001","event":"client_response","status":429}
+{"timestamp":"2026-11-28T09:00:07Z","request_id":"upstream-001","event":"upstream_response","status":429}
+{"timestamp":"2026-11-28T09:00:06Z","request_id":"upstream-001","event":"upstream_dispatched"}
+{"timestamp":"2026-11-28T09:00:08Z","request_id":"upstream-001","event":"client_response","status":429}
+{"timestamp":"2026-11-28T09:00:09Z","request_id":"client-001","event":"client_response","status":429}
+{"timestamp":"2026-11-28T09:00:10Z","request_id":"conflict-001","event":"gateway_rate_limited","status":429}
+{"timestamp":"2026-11-28T09:00:11Z","request_id":"conflict-001","event":"upstream_dispatched"}
+{"timestamp":"2026-11-28T08:59:59Z","request_id":"client-001","event":"gateway_rate_limited","status":429}
+{"timestamp":"2026-11-28T09:00:12Z","request_id":"orphan-001","event":"upstream_response","status":429}
+{"timestamp":"2026-11-28T09:00:13Z","request_id":"orphan-001","event":"upstream_dispatched"}

@@ -1,0 +1,15 @@
+{
+  "title": "推理上游返回 HTTP 429",
+  "service": "inference-test",
+  "window_start": "2026-11-25T09:00:00Z",
+  "window_end": "2026-11-25T09:01:00Z",
+  "observations": [
+    {
+      "kind": "http_status",
+      "value": 429,
+      "timestamp": "2026-11-25T09:00:15Z",
+      "source": "request-demo-001",
+      "provenance": "simulated"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"query":"网关没转发就返回 HTTP 429，应优先查看哪些限制？","document":"gateway-429"}
+{"query":"模型上游返回 HTTP 429，应优先查看哪些限制？","document":"upstream-429"}
+{"query":"请求被挡在模型前面，供应商没有收到调用，排查什么？","document":"gateway-429"}
+{"query":"请求已经发出，供应商响应状态是 429，要看什么？","document":"upstream-429"}
+{"query":"我们的网关返回 HTTP 429，怎样核对账户额度和并发限制？","document":"gateway-429","evidence_text":"用相同的统计窗口对比实际请求速率与配置的 QPS 或 RPM，并核对并发数和业务配额。"}
+{"query":"模型 API 返回 429 并附带 Retry-After，应该怎么安排重试？","document":"upstream-429","evidence_text":"如果响应带有 Retry-After，对允许重试的请求按提示等待，并限制重试次数。"}
+{"query":"客户收到 429，在哪里检查令牌桶和工作区限额？","document":"gateway-429"}

@@ -1,0 +1,11 @@
+{
+  "window_start": "2026-12-01T09:49:00Z",
+  "window_end": "2026-12-01T09:50:00Z",
+  "traces": {
+    "upstream": "88d880df61f04f72bb7d48e61a7db19d",
+    "gateway": "1149f7fd6724437db5f9949fcd6ac902",
+    "timeout": "3f9372ed3e9746268fb6c7649e96b436",
+    "normal": "6c7730ca2f964b459f5e23b802154a14"
+  },
+  "log": "inferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.423464500Z\",\"traceId\":\"1149f7fd6724437db5f9949fcd6ac902\",\"event\":\"gateway_rate_limited\",\"status\":429}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.431703500Z\",\"traceId\":\"88d880df61f04f72bb7d48e61a7db19d\",\"event\":\"upstream_dispatched\"}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.433791900Z\",\"traceId\":\"88d880df61f04f72bb7d48e61a7db19d\",\"event\":\"upstream_response\",\"status\":429}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.440578400Z\",\"traceId\":\"3f9372ed3e9746268fb6c7649e96b436\",\"event\":\"upstream_dispatched\"}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.441104500Z\",\"traceId\":\"3f9372ed3e9746268fb6c7649e96b436\",\"event\":\"upstream_timeout\"}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.443152100Z\",\"traceId\":\"6c7730ca2f964b459f5e23b802154a14\",\"event\":\"upstream_dispatched\"}\ninferops.assistant - INFEROPS_AI_EVENT {\"timestamp\":\"2026-12-01T09:49:38.444153Z\",\"traceId\":\"6c7730ca2f964b459f5e23b802154a14\",\"event\":\"upstream_response\",\"status\":200}\n"
+}
